@@ -140,7 +140,7 @@ namespace Topic_3___Animation_in_MonoGame
             // TODO: Add your drawing code here
             _spriteBatch.Begin();
 
-            _spriteBatch.Draw(spaceTexture, (800, 600));
+            _spriteBatch.Draw(spaceTexture, window, Color.White);
             _spriteBatch.Draw(tribbleGreyTexture, tribbleGreyRect, Color.White);
             _spriteBatch.Draw(tribbleBrownTexture, tribbleBrownRect, Color.White);
             _spriteBatch.Draw(tribbleCreamTexture, tribbleCreamRect, Color.White);

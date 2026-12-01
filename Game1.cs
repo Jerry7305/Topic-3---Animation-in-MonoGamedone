@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
 
 namespace Topic_3___Animation_in_MonoGame
 {
@@ -29,21 +30,24 @@ namespace Topic_3___Animation_in_MonoGame
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
+
+            Random generator = new Random();
+
             window= new Rectangle(0, 0, 800, 600);
             _graphics.PreferredBackBufferWidth = window.Width;
             _graphics.PreferredBackBufferHeight = window.Height;
             _graphics.ApplyChanges();
 
-            tribbleGreySpeed = new Vector2(2, 2);
-            tribbleBrownSpeed = new Vector2(5, 5);
-            tribbleCreamSpeed = new Vector2(3, 4);
-            tribbleOrangeSpeed = new Vector2(2, 7);
+            tribbleGreySpeed = new Vector2(generator.Next(0, 20), generator.Next(0, 20));
+            tribbleBrownSpeed = new Vector2(generator.Next(0,20), generator.Next(0,20));
+            tribbleCreamSpeed = new Vector2(generator.Next(0,20), generator.Next(0,20));
+            tribbleOrangeSpeed = new Vector2(generator.Next(0,20), generator.Next(0,20));
 
 
-            tribbleGreyRect = new Rectangle(400, 10, 100, 100);
-            tribbleBrownRect = new Rectangle(0, 0, 100, 100);
-            tribbleCreamRect = new Rectangle(0, 0, 100, 100);
-            tribbleOrangeRect = new Rectangle(50, 50, 100, 100);
+            tribbleGreyRect = new Rectangle(generator.Next(10, 790), generator.Next(10, 790), 100, 100);
+            tribbleBrownRect = new Rectangle(generator.Next(10, 790), generator.Next(10, 790), 100, 100);
+            tribbleCreamRect = new  Rectangle(generator.Next(10, 790), generator.Next(10, 790), 100, 100);
+            tribbleOrangeRect = new Rectangle(generator.Next(10, 790), generator.Next(10, 790), 100, 100);
 
 
 
@@ -129,7 +133,6 @@ namespace Topic_3___Animation_in_MonoGame
                 tribbleOrangeSpeed.Y *= -1;
                 tribbleCoo.Play();
             }
-
             base.Update(gameTime);
         }
 

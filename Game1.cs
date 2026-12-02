@@ -44,10 +44,10 @@ namespace Topic_3___Animation_in_MonoGame
             tribbleOrangeSpeed = new Vector2(generator.Next(1,10), generator.Next(1,10));
 
 
-            tribbleGreyRect = new Rectangle(generator.Next(50, 750), generator.Next(50, 750), 100, 100);
-            tribbleBrownRect = new Rectangle(generator.Next(50, 750), generator.Next(50, 750), 100, 100);
-            tribbleCreamRect = new  Rectangle(generator.Next(50, 750), generator.Next(50, 750), 100, 100);
-            tribbleOrangeRect = new Rectangle(generator.Next(50, 750), generator.Next(50, 750), 100, 100);
+            tribbleGreyRect = new Rectangle(generator.Next(window.Width - 100), generator.Next(window.Height-100), 100, 100);
+            tribbleBrownRect = new Rectangle(generator.Next(window.Width-100), generator.Next(window.Height - 100), 100, 100);
+            tribbleCreamRect = new  Rectangle(generator.Next(window.Width-100), generator.Next(window.Height - 100), 100, 100);
+            tribbleOrangeRect = new Rectangle(generator.Next(window.Width-100), generator.Next(window.Height - 100), 100, 100);
 
 
 

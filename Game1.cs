@@ -38,16 +38,16 @@ namespace Topic_3___Animation_in_MonoGame
             _graphics.PreferredBackBufferHeight = window.Height;
             _graphics.ApplyChanges();
 
-            tribbleGreySpeed = new Vector2(generator.Next(0, 20), generator.Next(0, 20));
-            tribbleBrownSpeed = new Vector2(generator.Next(0,20), generator.Next(0,20));
-            tribbleCreamSpeed = new Vector2(generator.Next(0,20), generator.Next(0,20));
-            tribbleOrangeSpeed = new Vector2(generator.Next(0,20), generator.Next(0,20));
+            tribbleGreySpeed = new Vector2(generator.Next(1, 10), generator.Next(1, 10));
+            tribbleBrownSpeed = new Vector2(generator.Next(1,10), generator.Next(1,10));
+            tribbleCreamSpeed = new Vector2(generator.Next(1,10), generator.Next(1,10));
+            tribbleOrangeSpeed = new Vector2(generator.Next(1,10), generator.Next(1,10));
 
 
-            tribbleGreyRect = new Rectangle(generator.Next(10, 790), generator.Next(10, 790), 100, 100);
-            tribbleBrownRect = new Rectangle(generator.Next(10, 790), generator.Next(10, 790), 100, 100);
-            tribbleCreamRect = new  Rectangle(generator.Next(10, 790), generator.Next(10, 790), 100, 100);
-            tribbleOrangeRect = new Rectangle(generator.Next(10, 790), generator.Next(10, 790), 100, 100);
+            tribbleGreyRect = new Rectangle(generator.Next(50, 750), generator.Next(50, 750), 100, 100);
+            tribbleBrownRect = new Rectangle(generator.Next(50, 750), generator.Next(50, 750), 100, 100);
+            tribbleCreamRect = new  Rectangle(generator.Next(50, 750), generator.Next(50, 750), 100, 100);
+            tribbleOrangeRect = new Rectangle(generator.Next(50, 750), generator.Next(50, 750), 100, 100);
 
 
 

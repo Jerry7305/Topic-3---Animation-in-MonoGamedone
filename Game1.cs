@@ -6,6 +6,12 @@ using System;
 
 namespace Topic_3___Animation_in_MonoGame
 {
+    public enum Screen
+    {
+        Intro,
+        TribbleYard,
+        EndScreen
+    }
     public class Game1 : Game
     {
         private GraphicsDeviceManager _graphics;
@@ -13,10 +19,14 @@ namespace Topic_3___Animation_in_MonoGame
 
         Rectangle window;
 
-        Texture2D tribbleGreyTexture, tribbleBrownTexture, tribbleCreamTexture, tribbleOrangeTexture, spaceTexture;
-        
+        Screen currentScreen;
 
-        Rectangle tribbleGreyRect, tribbleBrownRect, tribbleCreamRect, tribbleOrangeRect;
+        MouseState mouseState;
+
+        Texture2D tribbleGreyTexture, tribbleBrownTexture, tribbleCreamTexture, tribbleOrangeTexture, spaceTexture;
+        Texture2D tribble_intro, introBackground, endScreen;
+
+        Rectangle tribbleGreyRect, tribbleBrownRect, tribbleCreamRect, tribbleOrangeRect, tribbleIntro;
         Vector2 tribbleGreySpeed, tribbleBrownSpeed, tribbleCreamSpeed, tribbleOrangeSpeed;
         SoundEffect tribbleCoo;
 
@@ -32,11 +42,15 @@ namespace Topic_3___Animation_in_MonoGame
             // TODO: Add your initialization logic here
 
             Random generator = new Random();
+            
+            currentScreen = Screen.Intro;
 
             window= new Rectangle(0, 0, 800, 600);
             _graphics.PreferredBackBufferWidth = window.Width;
             _graphics.PreferredBackBufferHeight = window.Height;
             _graphics.ApplyChanges();
+
+           
 
             tribbleGreySpeed = new Vector2(generator.Next(1, 10), generator.Next(1, 10));
             tribbleBrownSpeed = new Vector2(generator.Next(1,10), generator.Next(1,10));
@@ -65,6 +79,9 @@ namespace Topic_3___Animation_in_MonoGame
             tribbleCreamTexture = Content.Load<Texture2D>("tribbleCream");
             tribbleOrangeTexture = Content.Load<Texture2D>("tribbleOrange");
             spaceTexture = Content.Load<Texture2D>("space");
+            tribble_intro = Content.Load<Texture2D>("tribble_intro");
+            endScreen = Content.Load<Texture2D>("End");
+
 
             tribbleCoo = Content.Load<SoundEffect>("tribble_coo");
         }
@@ -76,63 +93,85 @@ namespace Topic_3___Animation_in_MonoGame
 
             // TODO: Add your update logic here
 
-            tribbleBrownRect.X += (int)tribbleBrownSpeed.X;
-            if (tribbleBrownRect.Right > window.Width || tribbleBrownRect.Left <0)
+            mouseState = Mouse.GetState();
+
+            if (currentScreen == Screen.Intro)
             {
-                tribbleBrownSpeed.X *= -1;
-                tribbleCoo.Play();
-            }
-            tribbleBrownRect.Y += (int)tribbleBrownSpeed.Y;
-            if (tribbleBrownRect.Bottom > window.Height || tribbleBrownRect.Top < 0)
-            {
-                tribbleBrownSpeed.Y *= -1;
-                tribbleCoo.Play();
+                if (mouseState.LeftButton == ButtonState.Pressed)
+                {
+                    currentScreen = Screen.TribbleYard;
+                }
             }
 
-            //
+            else if (currentScreen == Screen.TribbleYard)
+            {
+                tribbleBrownRect.X += (int)tribbleBrownSpeed.X;
+                if (tribbleBrownRect.Right > window.Width || tribbleBrownRect.Left < 0)
+                {
+                    tribbleBrownSpeed.X *= -1;
+                    tribbleCoo.Play();
+                }
+                tribbleBrownRect.Y += (int)tribbleBrownSpeed.Y;
+                if (tribbleBrownRect.Bottom > window.Height || tribbleBrownRect.Top < 0)
+                {
+                    tribbleBrownSpeed.Y *= -1;
+                    tribbleCoo.Play();
+                }
 
-            tribbleGreyRect.X += (int)tribbleGreySpeed.X;
-            if(tribbleGreyRect.Right > window.Width || tribbleGreyRect.Left < 0)
-            {
-                tribbleGreySpeed.X *= -1;
-                tribbleCoo.Play();
-            }
-            tribbleGreyRect.Y += (int)tribbleGreySpeed.Y;
-            if(tribbleGreyRect.Bottom > window.Height || tribbleGreyRect.Top  < 0)
-            {
-                tribbleGreySpeed.Y *= -1;
-                tribbleCoo.Play();
+                    //
+
+                    tribbleGreyRect.X += (int)tribbleGreySpeed.X;
+                if (tribbleGreyRect.Right > window.Width || tribbleGreyRect.Left < 0)
+                {
+                    tribbleGreySpeed.X *= -1;
+                    tribbleCoo.Play();
+                }
+                tribbleGreyRect.Y += (int)tribbleGreySpeed.Y;
+                if (tribbleGreyRect.Bottom > window.Height || tribbleGreyRect.Top < 0)
+                {
+                    tribbleGreySpeed.Y *= -1;
+                    tribbleCoo.Play();
+                }
+
+                //
+
+                tribbleCreamRect.X += (int)tribbleCreamSpeed.X;
+                if (tribbleCreamRect.Right > window.Width || tribbleCreamRect.Left < 0)
+                {
+                    tribbleCreamSpeed.X *= -1;
+                    tribbleCoo.Play();
+                }
+                tribbleCreamRect.Y += (int)tribbleCreamSpeed.Y;
+                if (tribbleCreamRect.Bottom > window.Height || tribbleCreamRect.Top < 0)
+                {
+                    tribbleCreamSpeed.Y *= -1;
+                    tribbleCoo.Play();
+                }
+
+                //
+
+                tribbleOrangeRect.X += (int)tribbleOrangeSpeed.X;
+                if (tribbleOrangeRect.Right > window.Width || tribbleOrangeRect.Left < 0)
+                {
+                    tribbleOrangeSpeed.X *= -1;
+                    tribbleCoo.Play();
+                }
+                tribbleOrangeRect.Y += (int)tribbleOrangeSpeed.Y;
+                if (tribbleOrangeRect.Bottom > window.Height || tribbleOrangeRect.Top < 0)
+                {
+                    tribbleOrangeSpeed.Y *= -1;
+                    tribbleCoo.Play();
+                }
             }
 
-            //
-
-            tribbleCreamRect.X += (int)tribbleCreamSpeed.X;
-            if (tribbleCreamRect.Right > window.Width || tribbleCreamRect.Left < 0)
+            if (currentScreen == Screen.TribbleYard)
             {
-                tribbleCreamSpeed.X *= -1;
-                tribbleCoo.Play();
+                if (mouseState.RightButton == ButtonState.Pressed)
+                {
+                    currentScreen = Screen.EndScreen;
+                }
             }
-            tribbleCreamRect.Y += (int)tribbleCreamSpeed.Y;
-            if (tribbleCreamRect.Bottom > window.Height || tribbleCreamRect.Top < 0)
-            {
-                tribbleCreamSpeed.Y *= -1;
-                tribbleCoo.Play();
-            }
-
-            //
-
-            tribbleOrangeRect.X += (int)tribbleOrangeSpeed.X;
-            if (tribbleOrangeRect.Right > window.Width || tribbleOrangeRect.Left < 0)
-            {
-                tribbleOrangeSpeed.X *= -1;
-                tribbleCoo.Play();
-            }
-            tribbleOrangeRect.Y += (int)tribbleOrangeSpeed.Y;
-            if (tribbleOrangeRect.Bottom > window.Height || tribbleOrangeRect.Top < 0)
-            {
-                tribbleOrangeSpeed.Y *= -1;
-                tribbleCoo.Play();
-            }
+            
             base.Update(gameTime);
         }
 
@@ -143,13 +182,28 @@ namespace Topic_3___Animation_in_MonoGame
             // TODO: Add your drawing code here
             _spriteBatch.Begin();
 
-            _spriteBatch.Draw(spaceTexture, window, Color.White);
-            _spriteBatch.Draw(tribbleGreyTexture, tribbleGreyRect, Color.White);
-            _spriteBatch.Draw(tribbleBrownTexture, tribbleBrownRect, Color.White);
-            _spriteBatch.Draw(tribbleCreamTexture, tribbleCreamRect, Color.White);
-            _spriteBatch.Draw(tribbleOrangeTexture, tribbleOrangeRect, Color.White);
+            if(currentScreen == Screen.Intro)
+            {
+                _spriteBatch.Draw(tribble_intro, window, Color.White);
+            }
+            else if (currentScreen == Screen.TribbleYard)
+            {
+                _spriteBatch.Draw(spaceTexture, window, Color.White);
+                _spriteBatch.Draw(tribbleGreyTexture, tribbleGreyRect, Color.White);
+                _spriteBatch.Draw(tribbleBrownTexture, tribbleBrownRect, Color.White);
+                _spriteBatch.Draw(tribbleCreamTexture, tribbleCreamRect, Color.White);
+                _spriteBatch.Draw(tribbleOrangeTexture, tribbleOrangeRect, Color.White);
+            }
+            else
+            {
+                 if (currentScreen == Screen.EndScreen)
+                 {
+                    _spriteBatch.Draw(endScreen, window, Color.White);
+                 }
+            }
 
-            _spriteBatch.End();
+
+                _spriteBatch.End();
 
             base.Draw(gameTime);
         }
